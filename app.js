@@ -252,10 +252,19 @@
         html = html.replace(/<en-note([^>]*)>/i, '<div$1>');
         html = html.replace(/<\/en-note>/i, '</div>');
 
-        // Replace <en-todo> checkboxes
+        // Replace <en-todo> checkboxes (legacy Evernote format)
         html = html.replace(/<en-todo\s+checked="true"\s*\/?>/gi, '&#9745; ');
         html = html.replace(/<en-todo\s+checked="false"\s*\/?>/gi, '&#9744; ');
         html = html.replace(/<en-todo\s*\/?>/gi, '&#9744; ');
+
+        // Replace Evernote v10 CSS-based checkboxes
+        // <ul style="--en-todo:true;"><li style="--en-checked:true;"> → checked
+        // <li style="--en-checked:false;"> → unchecked
+        html = html.replace(/<li\s+style="--en-checked:\s*true\s*;?\s*">/gi, '<li>&#9745; ');
+        html = html.replace(/<li\s+style="--en-checked:\s*false\s*;?\s*">/gi, '<li>&#9744; ');
+
+        // Remove the --en-todo style from <ul> to make it a normal list
+        html = html.replace(/style="--en-todo:\s*true\s*;?\s*"/gi, '');
 
         // Replace <en-media> with <img> or <a>
         html = html.replace(/<en-media[^>]*>/gi, function (match) {
@@ -293,22 +302,22 @@
             emDelimiter: '*',
         });
 
-        // Handle checkboxes
+        // Handle checkboxes — replace unicode ballot box chars in list items
         turndownService.addRule('checkbox-checked', {
             filter: function (node) {
-                return node.nodeType === 1 && node.textContent.includes('\u2611');
+                return node.nodeName === 'LI' && node.textContent.includes('\u2611');
             },
             replacement: function (content) {
-                return content.replace(/\u2611/g, '- [x]');
+                return '- [x] ' + content.replace(/\u2611\s*/g, '').trim() + '\n';
             },
         });
 
         turndownService.addRule('checkbox-unchecked', {
             filter: function (node) {
-                return node.nodeType === 1 && node.textContent.includes('\u2610');
+                return node.nodeName === 'LI' && node.textContent.includes('\u2610');
             },
             replacement: function (content) {
-                return content.replace(/\u2610/g, '- [ ]');
+                return '- [ ] ' + content.replace(/\u2610\s*/g, '').trim() + '\n';
             },
         });
 
