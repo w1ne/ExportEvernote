@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExportEvernote — Convert Evernote to Markdown</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ExportEvernote</h1>
+            <p class="subtitle">Convert your Evernote .enex files to clean Markdown. Free, open-source, 100% in your browser.</p>
+        </header>
+
+        <div id="drop-zone" class="drop-zone">
+            <div class="drop-zone-content">
+                <svg class="drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <p>Drag &amp; drop .enex files here</p>
+                <p class="drop-hint">or click to browse</p>
+                <input type="file" id="file-input" accept=".enex" multiple hidden>
+            </div>
+        </div>
+
+        <div id="options" class="options hidden">
+            <h3>Options</h3>
+            <div class="option-group">
+                <label>
+                    <input type="checkbox" id="opt-frontmatter" checked>
+                    Include YAML frontmatter (title, created, updated, tags)
+                </label>
+            </div>
+            <div class="option-group">
+                <label>
+                    <input type="checkbox" id="opt-attachments" checked>
+                    Extract attachments (images, PDFs, etc.)
+                </label>
+            </div>
+            <div class="option-group">
+                <label>
+                    <input type="checkbox" id="opt-folders" checked>
+                    Create folder per notebook
+                </label>
+            </div>
+            <div class="option-group">
+                <label>
+                    Output format:
+                    <select id="opt-format">
+                        <option value="markdown">Standard Markdown</option>
+                        <option value="obsidian">Obsidian (wiki-links)</option>
+                    </select>
+                </label>
+            </div>
+        </div>
+
+        <div id="file-list" class="file-list hidden">
+            <h3>Files to convert</h3>
+            <ul id="file-items"></ul>
+            <button id="convert-btn" class="btn btn-primary">Convert to Markdown</button>
+        </div>
+
+        <div id="progress" class="progress hidden">
+            <h3>Converting...</h3>
+            <div class="progress-bar-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <p id="progress-text">Preparing...</p>
+        </div>
+
+        <div id="result" class="result hidden">
+            <h3>Done!</h3>
+            <p id="result-summary"></p>
+            <button id="download-btn" class="btn btn-primary">Download .zip</button>
+            <button id="reset-btn" class="btn btn-secondary">Convert more files</button>
+        </div>
+
+        <section class="how-it-works">
+            <h2>How it works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Export from Evernote</h4>
+                    <p>In Evernote, select notes or a notebook, then <strong>File &rarr; Export Notes</strong> and save as .enex</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Drop files here</h4>
+                    <p>Drag your .enex files into this page. You can drop multiple files at once.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Download Markdown</h4>
+                    <p>Get a .zip with clean Markdown files, organized by notebook, with all attachments.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>
+                Your files never leave your browser. Everything runs locally.
+                <br>
+                <a href="https://github.com/w1ne/ExportEvernote" target="_blank">GitHub</a> &middot; MIT License
+            </p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/turndown@7.2.0/dist/turndown.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
